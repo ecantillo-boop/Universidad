@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi carrera · Administración de Empresas CUC</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<style>
+:root {
+  --font-anthropic-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-anthropic-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --cds-font-size-caption: 0.8125rem; --cds-font-size-body: 0.9375rem; --cds-font-size-heading: 1.125rem; --cds-font-size-title: 1.75rem;
+  --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 20px; --cds-gap-xl: 32px;
+  --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 18px; --cds-pad-xl: 28px;
+  --cds-radius: 10px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #f3f1ec; }
+.cuc-wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+.cuc { border-radius: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.cuc-foot { text-align: center; font: 12px/1.5 var(--font-anthropic-sans); color: #66645e; margin-top: 16px; }
+@media (max-width: 520px) { .cuc { padding: 18px !important; } .cuc-wrap { padding: 12px 8px 32px; } }
+@media print { html, body { background: #fff; } .cuc { box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="cuc-wrap">
+<style>
+.cuc {
+  color-scheme: light;
+  --color-fg: #1f1e1c; --color-fg-muted: #66645e; --color-bg: #ffffff; --color-panel: #faf9f6;
+  --color-border-line: #e5e2da; --color-ok: #2e7d4f; --color-warn: #b5651d; --color-bad: #b3261e;
+  --cds-chart-muted: #ebe8e1; --cds-chart-grid: #ebe8e1; --cds-chart-axis: #cfcbc2; --cds-chart-reference: #a8a49a;
+  --cds-text-secondary: #66645e; --cds-surface-popover: #ffffff; --cds-border: #e5e2da;
+  --cds-shadow-popover: 0 6px 20px rgba(0,0,0,0.08);
+  --cuc-c1: #c2410c; --cuc-c2: #1d5fa0;
+  background: #ffffff; padding: var(--cds-pad-xl);
+}
+.cuc { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.cuc-h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.2; margin: 0; }
+.cuc-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+.cuc-take { font-size: var(--cds-font-size-body); margin: var(--cds-gap-sm) 0 0; max-width: 62ch; line-height: 1.5; }
+.cuc-take b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.cuc-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.cuc-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.cuc-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+.cuc-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2.25rem; line-height: 1.1; margin: var(--cds-gap-xs) 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cuc-big small { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-body); color: var(--color-fg-muted); margin-left: 2px; }
+.cuc-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; line-height: 1.4; }
+.cuc-note span { font-variant-numeric: tabular-nums; }
+.cuc-track { position: relative; height: 8px; border-radius: 4px; overflow: hidden; margin-top: var(--cds-gap-sm); background: var(--cds-chart-muted); min-height: 8px; }
+.cuc-track > i { display: block; height: 100%; border-radius: 4px; }
+.cuc-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.cuc-sec > .cuc-note { margin-bottom: var(--cds-gap-md); }
+.cuc-tablewrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+.cuc-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); }
+.cuc-table th { text-align: left; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.cuc-table td { padding: var(--cds-pad-sm) var(--cds-pad-md); border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.cuc-table tr:last-child td { border-bottom: 0; }
+.cuc-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.cuc-ok { color: var(--color-ok); }
+.cuc-warn { color: var(--color-warn); }
+.cuc-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-lg); }
+.cuc-chart { position: relative; min-height: 300px; }
+.cuc-chart svg { display: block; width: 100%; overflow: visible; }
+.cuc-chart text { font-size: 11px; fill: var(--cds-text-secondary); font-family: var(--font-anthropic-sans); }
+.cuc-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-xs); }
+.cuc-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.cuc-legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.cuc-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); line-height: 1.5; white-space: nowrap; z-index: 2; }
+.cuc-tip strong { display: block; font-weight: var(--cds-font-weight-medium); }
+.cuc-tip span { color: var(--cds-text-secondary); }
+.cuc-bars { display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-height: 300px; }
+.cuc-bar { display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: center; gap: var(--cds-gap-sm); font-size: var(--cds-font-size-caption); }
+.cuc-bar-lab { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
+.cuc-bar .cuc-track { margin: 0; height: 10px; }
+.cuc-bar-val { font-variant-numeric: tabular-nums; color: var(--color-fg-muted); white-space: nowrap; text-align: right; }
+.cuc-bar-val b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.cuc-maplegend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: var(--cds-gap-sm); }
+.cuc-maplegend span { display: inline-flex; align-items: center; gap: 6px; }
+.cuc-maplegend i { width: 4px; height: 14px; border-radius: 2px; display: inline-block; }
+.cuc-sem { display: grid; grid-template-columns: 2.6rem 1fr; gap: var(--cds-gap-sm); padding: var(--cds-gap-sm) 0; border-top: 1px solid var(--color-border-line); }
+.cuc-sem-lab { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-heading); color: var(--color-fg-muted); padding-top: 4px; }
+.cuc-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: var(--cds-gap-sm); }
+.cuc-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-left: 4px solid var(--color-ok); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cuc-tile.is-pend { border-left-color: var(--color-warn); }
+.cuc-tile-top { display: flex; justify-content: space-between; gap: 6px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.cuc-tile-name { font-size: var(--cds-font-size-body); line-height: 1.3; overflow-wrap: anywhere; }
+.cuc-tile-as { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.3; }
+.cuc-tile-bot { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-top: auto; padding-top: 4px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.cuc-tile-nota { font-family: var(--font-anthropic-serif); font-size: 1.35rem; color: var(--color-fg); font-variant-numeric: tabular-nums; }
+.cuc-tile.is-pend .cuc-tile-nota { font-family: var(--font-anthropic-sans); font-size: var(--cds-font-size-caption); color: var(--color-warn); font-weight: var(--cds-font-weight-medium); }
+.cuc-steps { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: var(--cds-gap-sm); line-height: 1.45; }
+.cuc-details summary { cursor: pointer; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.cuc-details ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.45; }
+</style>
+
+<div class="cuc">
+  <header id="encabezado">
+    <h1 class="cuc-h1">Mi carrera · Administración de Empresas</h1>
+    <p class="cuc-sub">Corporación Universidad de la Costa (CUC) · Pensum H · Edwin Cantillo Caballero</p>
+    <p class="cuc-take cuc-take-pend">Te faltan <b class="dash-skeleton" data-draw="valor" data-source="resumen" data-field="materias_pendientes" data-row="0" data-fmt="int">—</b> materias y <b class="dash-skeleton" data-draw="valor" data-source="resumen" data-field="creditos_pendientes" data-row="0" data-fmt="int">—</b> créditos para terminar. Llevas el <b class="dash-skeleton" data-draw="valor" data-source="resumen" data-field="avance_pct" data-row="0" data-fmt="dec1">—</b>% del programa con un promedio acumulado de <b class="dash-skeleton" data-draw="valor" data-source="resumen" data-field="promedio" data-row="0" data-fmt="dec2">—</b>.</p>
+    <p class="cuc-take cuc-take-done" hidden>Completaste todas las materias del Pensum H, con un promedio acumulado de <b class="dash-skeleton" data-draw="valor" data-source="resumen" data-field="promedio" data-row="0" data-fmt="dec2">—</b>.</p>
+    <span data-draw="fin" data-source="resumen"></span>
+  </header>
+
+  <section class="cuc-kpis" id="indicadores">
+    <div class="cuc-card" id="kpi-avance">
+      <p class="cuc-label">Avance del programa</p>
+      <p class="cuc-big"><span class="dash-skeleton" data-draw="valor" data-source="resumen" data-field="avance_pct" data-row="0" data-fmt="dec1">—</span><small>%</small></p>
+      <p class="cuc-note"><span class="dash-skeleton" data-draw="valor" data-source="resumen" data-field="creditos_aprobados" data-row="0" data-fmt="int">—</span> de <span class="dash-skeleton" data-draw="valor" data-source="resumen" data-field="creditos_total" data-row="0" data-fmt="int">—</span> créditos aprobados</p>
+      <div class="cuc-track" data-draw="progreso" data-source="resumen" data-field="avance_pct" data-row="0"></div>
+    </div>
+    <div class="cuc-card" id="kpi-materias">
+      <p class="cuc-label">Materias aprobadas</p>
+      <p class="cuc-big"><span class="dash-skeleton" data-draw="valor" data-source="resumen" data-field="materias_aprobadas" data-row="0" data-fmt="int">—</span></p>
+      <p class="cuc-note">de <span class="dash-skeleton" data-draw="valor" data-source="resumen" data-field="materias_total" data-row="0" data-fmt="int">—</span> materias del pensum, sin materias perdidas</p>
+    </div>
+    <div class="cuc-card" id="kpi-promedio">
+      <p class="cuc-label">Promedio acumulado</p>
+      <p class="cuc-big"><span class="dash-skeleton" data-draw="valor" data-source="resumen" data-field="promedio" data-row="0" data-fmt="dec2">—</span><small>/ 5.0</small></p>
+      <p class="cuc-note">Ponderado por créditos de cada materia aprobada</p>
+    </div>
+    <div class="cuc-card" id="kpi-falta">
+      <p class="cuc-label">Lo que te falta</p>
+      <p class="cuc-big"><span class="dash-skeleton" data-draw="valor" data-source="resumen" data-field="creditos_pendientes" data-row="0" data-fmt="int">—</span><small>créditos</small></p>
+      <p class="cuc-note">en <span class="dash-skeleton" data-draw="valor" data-source="resumen" data-field="materias_pendientes" data-row="0" data-fmt="int">—</span> materias pendientes</p>
+    </div>
+  </section>
+
+  <section class="cuc-sec" id="pendientes">
+    <h2 class="cuc-h2">Materias pendientes</h2>
+    <p class="cuc-note">Lo que necesitas cursar para graduarte y si ya cumples sus prerrequisitos.</p>
+    <div class="cuc-tablewrap">
+      <table class="cuc-table" data-source="pendientes" data-row-key="codigo">
+        <thead><tr><th data-field="codigo">Código</th><th data-field="materia">Materia</th><th data-field="nivel">Semestre</th><th class="num" data-field="creditos">Créditos</th><th class="num" data-field="requisitos">Prerrequisitos</th><th data-field="faltan">Prerrequisitos sin aprobar</th></tr></thead>
+        <tbody data-draw="pendientes"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="cuc-two" id="evolucion">
+    <div class="cuc-sec" id="sec-promedios">
+      <h2 class="cuc-h2">Promedio por periodo</h2>
+      <p class="cuc-note">Promedio de cada periodo cursado y cómo fue quedando el acumulado. No hubo matrícula entre 2024-2 y 2025-2.</p>
+      <div class="cuc-chart dash-skeleton" id="chart-promedios" data-draw="promedios" data-source="por_periodo"></div>
+    </div>
+    <div class="cuc-sec" id="sec-semestres">
+      <h2 class="cuc-h2">Avance por semestre del pensum</h2>
+      <p class="cuc-note">Créditos aprobados frente a los créditos de cada semestre, con su promedio.</p>
+      <div class="cuc-bars dash-skeleton" id="barras-semestres" data-draw="semestres" data-source="por_semestre"></div>
+    </div>
+  </section>
+
+  <section class="cuc-sec" id="mapa">
+    <h2 class="cuc-h2">Mapa del pensum</h2>
+    <p class="cuc-note">Las 48 asignaturas del Pensum H por semestre, con la nota final y el periodo en que la cursaste.</p>
+    <div class="cuc-maplegend"><span><i style="background: var(--color-ok)"></i>Aprobada</span><span><i style="background: var(--color-warn)"></i>Pendiente</span></div>
+    <div class="dash-skeleton" id="mapa-pensum" data-draw="mapa" data-source="materias" style="min-height: 400px"></div>
+  </section>
+
+  <section class="cuc-card" id="proximos-pasos">
+    <h2 class="cuc-h2">Próximos pasos</h2>
+    <ol class="cuc-steps">
+      <li>Solicitar el reintegro en la CUC, ya que figuras como inactivo desde que dejaste de estudiar.</li>
+      <li>Pedir a Registro que el histórico de notas incluya el periodo 2026-1; hoy solo lo muestra el plan individual.</li>
+      <li>Preguntar si la Práctica se puede validar con tu experiencia laboral como Category Manager.</li>
+      <li>Inscribir Administración de Infraestructura Tecnológica; su prerrequisito ya está aprobado.</li>
+    </ol>
+  </section>
+
+  <details class="cuc-details" id="notas-datos">
+    <summary>Notas sobre los datos</summary>
+    <ul>
+      <li>La base es el plan de estudios individual (MATR05) descargado el 28 de noviembre de 2026: estructura del Pensum H, estados, notas y periodos.</li>
+      <li>El histórico de notas (MATR87) llega hasta 2024-1. Las materias de 2026-1 solo aparecen en el plan individual.</li>
+      <li>Emprendimiento se cursó con el código 24186 de 2 créditos y el pensum la reconoce como 23121 de 3 créditos. Por eso el histórico suma un crédito menos.</li>
+      <li>Varias materias se cursaron con otro código o nombre (electivas y equivalencias). En el mapa aparece debajo del nombre de la materia.</li>
+      <li>Escala de notas de 0 a 5. El promedio se pondera por los créditos del Pensum H, igual que el promedio acumulado del plan individual.</li>
+    </ul>
+  </details>
+</div>
+
+
+<p class="cuc-foot">Datos del plan de estudios individual de la CUC, descargado el 28 de noviembre de 2026.</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+window.dash = (function () {
+  const sources = { materias: [{"codigo": "10001", "materia": "Matemáticas I", "semestre": "1", "nivel": "I", "creditos": "3", "estado": "Aprobada", "nota": "3.9", "periodo": "2020-1", "requisitos": null, "cursada_como": null}, {"codigo": "231C2", "materia": "Fundamentos Administrativos", "semestre": "1", "nivel": "I", "creditos": "3", "estado": "Aprobada", "nota": "3.8", "periodo": "2020-1", "requisitos": null, "cursada_como": null}, {"codigo": "231C3", "materia": "Informática Básica", "semestre": "1", "nivel": "I", "creditos": "2", "estado": "Aprobada", "nota": "4.4", "periodo": "2020-1", "requisitos": null, "cursada_como": "Informática Básica (10048)"}, {"codigo": "23500", "materia": "Contabilidad Financiera", "semestre": "1", "nivel": "I", "creditos": "3", "estado": "Aprobada", "nota": "4.4", "periodo": "2020-1", "requisitos": null, "cursada_como": null}, {"codigo": "30028", "materia": "Ética Profesional", "semestre": "1", "nivel": "I", "creditos": "2", "estado": "Aprobada", "nota": "4.4", "periodo": "2020-1", "requisitos": null, "cursada_como": "Ética (300F0)"}, {"codigo": "300F1", "materia": "Electiva de Humanidades I", "semestre": "1", "nivel": "I", "creditos": "2", "estado": "Aprobada", "nota": "3.5", "periodo": "2022-1", "requisitos": null, "cursada_como": "Historietas en contexto (HF001)"}, {"codigo": "10003", "materia": "Matemáticas II", "semestre": "2", "nivel": "II", "creditos": "3", "estado": "Aprobada", "nota": "4.1", "periodo": "2021-1", "requisitos": "10001", "cursada_como": null}, {"codigo": "21409", "materia": "Contabilidad de Costos", "semestre": "2", "nivel": "II", "creditos": "3", "estado": "Aprobada", "nota": "3.7", "periodo": "2020-2", "requisitos": "23500", "cursada_como": null}, {"codigo": "23112", "materia": "Microeconomía", "semestre": "2", "nivel": "II", "creditos": "3", "estado": "Aprobada", "nota": "3.5", "periodo": "2020-2", "requisitos": null, "cursada_como": null}, {"codigo": "231C4", "materia": "Fundamentos de Mercadeo", "semestre": "2", "nivel": "II", "creditos": "3", "estado": "Aprobada", "nota": "4.2", "periodo": "2020-2", "requisitos": null, "cursada_como": null}, {"codigo": "23316", "materia": "Procesos Administrativos", "semestre": "2", "nivel": "II", "creditos": "3", "estado": "Aprobada", "nota": "3.9", "periodo": "2020-2", "requisitos": "231C2", "cursada_como": null}, {"codigo": "10004", "materia": "Estadística", "semestre": "3", "nivel": "III", "creditos": "3", "estado": "Aprobada", "nota": "4.1", "periodo": "2021-2", "requisitos": "10003", "cursada_como": "Estadística I (10043)"}, {"codigo": "23113", "materia": "Matemática Financiera", "semestre": "3", "nivel": "III", "creditos": "3", "estado": "Aprobada", "nota": "4.2", "periodo": "2021-2", "requisitos": "10003", "cursada_como": null}, {"codigo": "23117", "materia": "Presupuestos", "semestre": "3", "nivel": "III", "creditos": "3", "estado": "Aprobada", "nota": "4.4", "periodo": "2021-1", "requisitos": "21409", "cursada_como": null}, {"codigo": "23153", "materia": "Investigación de Mercados", "semestre": "3", "nivel": "III", "creditos": "3", "estado": "Aprobada", "nota": "4.3", "periodo": "2021-1", "requisitos": "231C4", "cursada_como": null}, {"codigo": "231C5", "materia": "Gobierno de Personas en la Empresa", "semestre": "3", "nivel": "III", "creditos": "3", "estado": "Aprobada", "nota": "4.5", "periodo": "2021-1", "requisitos": "23316", "cursada_como": null}, {"codigo": "23172", "materia": "Legislación Laboral", "semestre": "4", "nivel": "IV", "creditos": "3", "estado": "Aprobada", "nota": "3.8", "periodo": "2021-1", "requisitos": null, "cursada_como": null}, {"codigo": "231C6", "materia": "Procesos de Talento Humano", "semestre": "4", "nivel": "IV", "creditos": "3", "estado": "Aprobada", "nota": "3.9", "periodo": "2022-1", "requisitos": "231C5", "cursada_como": null}, {"codigo": "231C7", "materia": "Modelos y Optimización", "semestre": "4", "nivel": "IV", "creditos": "3", "estado": "Aprobada", "nota": "3.8", "periodo": "2021-2", "requisitos": "10003", "cursada_como": null}, {"codigo": "23245", "materia": "Análisis Financiero", "semestre": "4", "nivel": "IV", "creditos": "3", "estado": "Aprobada", "nota": "3.4", "periodo": "2022-1", "requisitos": "23500", "cursada_como": null}, {"codigo": "300F2", "materia": "Electiva de Humanidades II", "semestre": "4", "nivel": "IV", "creditos": "2", "estado": "Aprobada", "nota": "4.5", "periodo": "2022-2", "requisitos": "300F1", "cursada_como": "Hablemos de felicidad (HF009)"}, {"codigo": "23114", "materia": "Macroeconomía", "semestre": "5", "nivel": "V", "creditos": "3", "estado": "Aprobada", "nota": "3.6", "periodo": "2022-2", "requisitos": null, "cursada_como": null}, {"codigo": "231C0", "materia": "Gestión de Talento Humano", "semestre": "5", "nivel": "V", "creditos": "3", "estado": "Aprobada", "nota": "4.4", "periodo": "2022-2", "requisitos": "231C6", "cursada_como": null}, {"codigo": "231C8", "materia": "Administración Financiera", "semestre": "5", "nivel": "V", "creditos": "3", "estado": "Aprobada", "nota": "4.0", "periodo": "2022-2", "requisitos": "23113 23245", "cursada_como": null}, {"codigo": "231C9", "materia": "Gerencia de Mercadeo", "semestre": "5", "nivel": "V", "creditos": "3", "estado": "Aprobada", "nota": "4.2", "periodo": "2022-1", "requisitos": "23153", "cursada_como": null}, {"codigo": "231D1", "materia": "Gestión de Operaciones", "semestre": "5", "nivel": "V", "creditos": "3", "estado": "Aprobada", "nota": "4.1", "periodo": "2022-2", "requisitos": "10004 231C7", "cursada_como": null}, {"codigo": "21006", "materia": "Electiva de Profundización 1", "semestre": "6", "nivel": "VI", "creditos": "3", "estado": "Aprobada", "nota": "4.7", "periodo": "2023-2", "requisitos": "10001 10003 10004 21409 23112 23113 23114 23117 23153 23172 231C0 231C2 231C3 231C4 231C5 231C6 231C7 231C8 231C9 231D1 23245 23316 23500 300F2", "cursada_como": "Finanzas Corporativas (231F8)"}, {"codigo": "231D2", "materia": "Análisis del Entorno Económico y Social", "semestre": "6", "nivel": "VI", "creditos": "3", "estado": "Aprobada", "nota": "4.1", "periodo": "2023-2", "requisitos": "23114", "cursada_como": null}, {"codigo": "231D3", "materia": "Logística Integral", "semestre": "6", "nivel": "VI", "creditos": "3", "estado": "Aprobada", "nota": "3.9", "periodo": "2023-1", "requisitos": "231D1", "cursada_como": null}, {"codigo": "231D5", "materia": "Gestión de Calidad", "semestre": "6", "nivel": "VI", "creditos": "3", "estado": "Aprobada", "nota": "4.4", "periodo": "2023-1", "requisitos": null, "cursada_como": null}, {"codigo": "300FH", "materia": "Electiva de Humanidades III", "semestre": "6", "nivel": "VI", "creditos": "2", "estado": "Aprobada", "nota": "3.9", "periodo": "2023-1", "requisitos": "300F2", "cursada_como": "Narrativas de mi yo interior (HF005)"}, {"codigo": "21007", "materia": "Electiva de Profundización 2", "semestre": "7", "nivel": "VII", "creditos": "3", "estado": "Aprobada", "nota": "4.6", "periodo": "2026-1", "requisitos": "10001 10003 10004 21409 23112 23113 23114 23117 23153 23172 231C0 231C2 231C3 231C4 231C5 231C6 231C7 231C8 231C9 231D1 23245 23316 23500 300F2", "cursada_como": null}, {"codigo": "23121", "materia": "Emprendimiento", "semestre": "7", "nivel": "VII", "creditos": "3", "estado": "Aprobada", "nota": "4.9", "periodo": "2023-2", "requisitos": null, "cursada_como": "Emprendimiento (24186)"}, {"codigo": "23130", "materia": "Legislación Tributaria", "semestre": "7", "nivel": "VII", "creditos": "3", "estado": "Aprobada", "nota": "3.9", "periodo": "2023-1", "requisitos": "23500", "cursada_como": null}, {"codigo": "23171", "materia": "Legislación Comercial", "semestre": "7", "nivel": "VII", "creditos": "3", "estado": "Aprobada", "nota": "4.4", "periodo": "2023-2", "requisitos": "300FH", "cursada_como": null}, {"codigo": "231D4", "materia": "Direccionamiento Estratégico", "semestre": "7", "nivel": "VII", "creditos": "3", "estado": "Aprobada", "nota": "4.4", "periodo": "2023-2", "requisitos": "231C9 23316", "cursada_como": null}, {"codigo": "21009", "materia": "Electiva de Profundización 3", "semestre": "8", "nivel": "VIII", "creditos": "3", "estado": "Aprobada", "nota": "4.3", "periodo": "2026-1", "requisitos": "10001 10003 10004 21409 23112 23113 23114 23117 23153 23172 231C0 231C2 231C3 231C4 231C5 231C6 231C7 231C8 231C9 231D1 23245 23316 23500 300F2", "cursada_como": null}, {"codigo": "23137", "materia": "Diseño y Evaluación de Proyectos", "semestre": "8", "nivel": "VIII", "creditos": "3", "estado": "Aprobada", "nota": "4.3", "periodo": "2024-1", "requisitos": "231C8", "cursada_como": null}, {"codigo": "23168", "materia": "Economía Globalizada", "semestre": "8", "nivel": "VIII", "creditos": "3", "estado": "Aprobada", "nota": "3.1", "periodo": "2024-1", "requisitos": "23114", "cursada_como": null}, {"codigo": "23193", "materia": "Gestión Ambiental", "semestre": "8", "nivel": "VIII", "creditos": "3", "estado": "Aprobada", "nota": "3.2", "periodo": "2024-1", "requisitos": null, "cursada_como": null}, {"codigo": "231D6", "materia": "Sistemas de Información para la Gestión Administrativa", "semestre": "8", "nivel": "VIII", "creditos": "3", "estado": "Aprobada", "nota": "3.5", "periodo": "2024-1", "requisitos": "231C3 23316", "cursada_como": null}, {"codigo": "21010", "materia": "Electiva de Profundización 4", "semestre": "9", "nivel": "IX", "creditos": "3", "estado": "Aprobada", "nota": "4.9", "periodo": "2026-1", "requisitos": "10001 10003 10004 21409 23112 23113 23114 23117 23153 23172 231C0 231C2 231C3 231C4 231C5 231C6 231C7 231C8 231C9 231D1 23245 23316 23500 300F2", "cursada_como": null}, {"codigo": "231D0", "materia": "Responsabilidad Social", "semestre": "9", "nivel": "IX", "creditos": "3", "estado": "Aprobada", "nota": "4.8", "periodo": "2024-1", "requisitos": null, "cursada_como": null}, {"codigo": "231D8", "materia": "Simulación Gerencial", "semestre": "9", "nivel": "IX", "creditos": "3", "estado": "Aprobada", "nota": "4.7", "periodo": "2026-1", "requisitos": "231C0 231D4", "cursada_como": null}, {"codigo": "231D9", "materia": "Administración de Infraestructura Tecnológica", "semestre": "9", "nivel": "IX", "creditos": "3", "estado": "Pendiente", "nota": null, "periodo": null, "requisitos": "231D6", "cursada_como": null}, {"codigo": "231E1", "materia": "Electiva de Profundización 5", "semestre": "9", "nivel": "IX", "creditos": "3", "estado": "Aprobada", "nota": "3.4", "periodo": "2024-1", "requisitos": "10001 10003 10004 21409 23112 23113 23114 23117 23153 23172 231C0 231C2 231C3 231C4 231C5 231C6 231C7 231C8 231C9 231D1 23245 23316 23500 300F2", "cursada_como": "Inteligencia de Negocios (21910)"}, {"codigo": "23184", "materia": "Prácticas", "semestre": "10", "nivel": "X", "creditos": "12", "estado": "Pendiente", "nota": null, "periodo": null, "requisitos": "10001 10003 10004 21006 21007 21409 23112 23113 23114 23117 23121 23130 23153 23171 23172 23193 231C0 231C2 231C3 231C4 231C5 231C6 231C7 231C8 231C9 231D1 231D2 231D3 231D4 231D5 23245 23316 23500 30028 300F1 300F2 300FH", "cursada_como": null}, {"codigo": "231D7", "materia": "Sistemas Integrados de Gestión", "semestre": "10", "nivel": "X", "creditos": "3", "estado": "Aprobada", "nota": "4.6", "periodo": "2026-1", "requisitos": "23193 231D5", "cursada_como": null}] };
+  const calcs = {};
+  const draws = [];
+  const api = {
+    colors: ['var(--cuc-c1)', 'var(--cuc-c2)'],
+    calc(id, def) { calcs[id] = def; },
+    loader() {},
+    data(id) {
+      if (sources[id]) return { status: 'ok', data: sources[id] };
+      const c = calcs[id];
+      if (!c) return { status: 'missing', data: [] };
+      if (!c.value) c.value = c.fn(...c.inputs.map((i) => api.data(i).data));
+      return { status: 'ok', data: c.value };
+    },
+    draw(name, fn) { draws.push([name, fn]); },
+    onData() {}, params() { return {}; }, setParams() {}, setLink() {},
+    run() { draws.forEach(([n, fn]) => document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => fn(el))); },
+  };
+  return api;
+})();
+</script>
+<script>
+dash.calc('resumen', {
+  title: 'Resumen de avance',
+  description: 'Créditos y materias aprobadas frente al total del Pensum H, y promedio ponderado por créditos.',
+  inputs: ['materias'],
+  fn: (materias) => {
+    const total = d3.sum(materias, (m) => +m.creditos);
+    const aprobadas = materias.filter((m) => m.estado === 'Aprobada');
+    const credAprob = d3.sum(aprobadas, (m) => +m.creditos);
+    const puntos = d3.sum(aprobadas, (m) => +m.creditos * +m.nota);
+    return [{
+      creditos_total: total,
+      creditos_aprobados: credAprob,
+      creditos_pendientes: total - credAprob,
+      materias_total: materias.length,
+      materias_aprobadas: aprobadas.length,
+      materias_pendientes: materias.length - aprobadas.length,
+      avance_pct: total ? Math.round((credAprob / total) * 1000) / 10 : 0,
+      promedio: credAprob ? Math.round((puntos / credAprob) * 100) / 100 : null,
+    }];
+  },
+});
+
+dash.calc('pendientes', {
+  title: 'Materias pendientes',
+  description: 'Materias sin aprobar y cuáles de sus prerrequisitos faltan.',
+  inputs: ['materias'],
+  fn: (materias) => {
+    const aprobadas = new Set(materias.filter((m) => m.estado === 'Aprobada').map((m) => m.codigo));
+    const nombres = new Map(materias.map((m) => [m.codigo, m.materia]));
+    return materias.filter((m) => m.estado !== 'Aprobada').map((m) => {
+      const req = String(m.requisitos || '').split(' ').filter(Boolean);
+      const faltan = req.filter((c) => !aprobadas.has(c));
+      return {
+        codigo: m.codigo,
+        materia: m.materia,
+        nivel: m.nivel,
+        creditos: +m.creditos,
+        requisitos: req.length,
+        faltan: faltan.length ? faltan.map((c) => nombres.get(c) || c).join(' · ') : 'Ninguno: ya puedes inscribirla',
+      };
+    });
+  },
+});
+
+dash.calc('por_periodo', {
+  title: 'Promedio por periodo',
+  description: 'Promedio ponderado de cada periodo cursado y promedio acumulado hasta ese periodo.',
+  inputs: ['materias'],
+  fn: (materias) => {
+    const cursadas = materias.filter((m) => m.estado === 'Aprobada' && m.periodo);
+    const grupos = d3.groups(cursadas, (m) => m.periodo).sort((a, b) => d3.ascending(a[0], b[0]));
+    let credAcum = 0;
+    let puntosAcum = 0;
+    return grupos.map(([periodo, ms]) => {
+      const cred = d3.sum(ms, (m) => +m.creditos);
+      const puntos = d3.sum(ms, (m) => +m.creditos * +m.nota);
+      credAcum += cred;
+      puntosAcum += puntos;
+      return {
+        periodo,
+        materias: ms.length,
+        creditos: cred,
+        promedio: Math.round((puntos / cred) * 100) / 100,
+        acumulado: Math.round((puntosAcum / credAcum) * 100) / 100,
+      };
+    });
+  },
+});
+
+dash.calc('por_semestre', {
+  title: 'Avance por semestre',
+  description: 'Créditos aprobados, créditos totales y promedio de cada semestre del Pensum H.',
+  inputs: ['materias'],
+  fn: (materias) => d3.groups(materias, (m) => +m.semestre)
+    .sort((a, b) => a[0] - b[0])
+    .map(([semestre, ms]) => {
+      const aprob = ms.filter((m) => m.estado === 'Aprobada');
+      const credAprob = d3.sum(aprob, (m) => +m.creditos);
+      return {
+        nivel: ms[0].nivel,
+        semestre,
+        materias_total: ms.length,
+        materias_aprobadas: aprob.length,
+        creditos_total: d3.sum(ms, (m) => +m.creditos),
+        creditos_aprobados: credAprob,
+        promedio: credAprob ? Math.round((d3.sum(aprob, (m) => +m.creditos * +m.nota) / credAprob) * 100) / 100 : null,
+      };
+    }),
+});
+</script>
+
+<script>
+(function () {
+  const FMT = { int: d3.format('d'), dec1: d3.format('.1f'), dec2: d3.format('.2f') };
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const mark = (n, source, field, where) => {
+    n.setAttribute('data-source', source);
+    n.setAttribute('data-field', field);
+    if (where) n.setAttribute('data-where', where);
+    return n;
+  };
+  const failMsg = (box, msg) => {
+    box.replaceChildren(el('p', 'cuc-note', msg));
+  };
+
+  dash.draw('valor', (node) => {
+    const d = dash.data(node.dataset.source);
+    if (d.status === 'loading') return;
+    node.classList.remove('dash-skeleton');
+    const rows = d.status === 'ok' && Array.isArray(d.data) ? d.data : [];
+    const row = rows[+(node.dataset.row || 0)];
+    const v = row ? row[node.dataset.field] : null;
+    node.textContent = v == null || v === '' ? '—' : (FMT[node.dataset.fmt] || String)(+v);
+  });
+
+  dash.draw('fin', () => {
+    const d = dash.data('resumen');
+    const done = d.status === 'ok' && Array.isArray(d.data) && d.data[0] && d.data[0].materias_pendientes === 0;
+    document.querySelectorAll('.cuc-take-pend').forEach((p) => { p.hidden = !!done; });
+    document.querySelectorAll('.cuc-take-done').forEach((p) => { p.hidden = !done; });
+  });
+
+  dash.draw('progreso', (track) => {
+    const d = dash.data('resumen');
+    const pct = d.status === 'ok' && Array.isArray(d.data) && d.data[0] ? +d.data[0].avance_pct : 0;
+    let fill = track.querySelector('i');
+    if (!fill) { fill = document.createElement('i'); track.replaceChildren(fill); }
+    fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    fill.style.background = 'var(--cuc-c1)';
+  });
+
+  dash.draw('pendientes', (tbody) => {
+    const d = dash.data('pendientes');
+    if (d.status === 'loading') return;
+    tbody.replaceChildren();
+    if (d.status === 'error') {
+      const tr = el('tr'); const td = el('td', null, 'No se pudieron cargar las materias pendientes.'); td.colSpan = 6; tr.append(td); tbody.append(tr); return;
+    }
+    const rows = d.status === 'ok' && Array.isArray(d.data) ? d.data : [];
+    if (!rows.length) {
+      const tr = el('tr'); const td = el('td', 'cuc-ok', 'No tienes materias pendientes.'); td.colSpan = 6; tr.append(td); tbody.append(tr); return;
+    }
+    rows.forEach((r) => {
+      const tr = el('tr');
+      tr.append(
+        el('td', null, r.codigo),
+        el('td', null, r.materia),
+        el('td', null, r.nivel),
+        el('td', 'num', FMT.int(r.creditos)),
+        el('td', 'num', FMT.int(r.requisitos)),
+        el('td', r.faltan.startsWith('Ninguno') ? 'cuc-ok' : 'cuc-warn', r.faltan),
+      );
+      tbody.append(tr);
+    });
+  });
+
+  dash.draw('semestres', (box) => {
+    const d = dash.data('por_semestre');
+    if (d.status === 'loading') return;
+    box.classList.remove('dash-skeleton');
+    if (d.status !== 'ok' || !Array.isArray(d.data)) { failMsg(box, d.status === 'error' ? 'No se pudo cargar el avance por semestre.' : '—'); return; }
+    box.replaceChildren();
+    d.data.forEach((r) => {
+      const where = 'nivel=' + encodeURIComponent(r.nivel);
+      const row = el('div', 'cuc-bar');
+      const track = el('div', 'cuc-track');
+      const fill = el('i');
+      const pct = r.creditos_total ? (r.creditos_aprobados / r.creditos_total) * 100 : 0;
+      fill.style.width = pct + '%';
+      fill.style.background = pct >= 100 ? 'var(--cuc-c1)' : 'var(--cuc-c2)';
+      track.append(fill);
+      const val = el('span', 'cuc-bar-val');
+      const a = mark(el('b', null, FMT.int(r.creditos_aprobados)), 'por_semestre', 'creditos_aprobados', where);
+      const t = mark(el('span', null, FMT.int(r.creditos_total)), 'por_semestre', 'creditos_total', where);
+      val.append(a, document.createTextNode(' / '), t, document.createTextNode(' cr'));
+      if (r.promedio != null) {
+        val.append(document.createTextNode(' · '), mark(el('span', null, FMT.dec2(r.promedio)), 'por_semestre', 'promedio', where));
+      }
+      row.append(el('span', 'cuc-bar-lab', r.nivel), track, val);
+      box.append(row);
+    });
+  });
+
+  dash.draw('mapa', (box) => {
+    const d = dash.data('materias');
+    if (d.status === 'loading') return;
+    box.classList.remove('dash-skeleton');
+    if (d.status !== 'ok' || !Array.isArray(d.data)) { failMsg(box, d.status === 'error' ? 'No se pudo cargar el pensum.' : '—'); return; }
+    box.replaceChildren();
+    d3.groups(d.data, (m) => +m.semestre).sort((a, b) => a[0] - b[0]).forEach(([, ms]) => {
+      const sem = el('div', 'cuc-sem');
+      sem.append(el('div', 'cuc-sem-lab', ms[0].nivel));
+      const tiles = el('div', 'cuc-tiles');
+      ms.forEach((m) => {
+        const where = 'codigo=' + encodeURIComponent(m.codigo);
+        const pend = m.estado !== 'Aprobada';
+        const tile = el('div', 'cuc-tile' + (pend ? ' is-pend' : ''));
+        const top = el('div', 'cuc-tile-top');
+        top.append(el('span', null, m.codigo), mark(el('span', null, FMT.int(+m.creditos) + ' cr'), 'materias', 'creditos', where));
+        tile.append(top, el('div', 'cuc-tile-name', m.materia));
+        if (m.cursada_como) tile.append(el('div', 'cuc-tile-as', 'Cursada como ' + m.cursada_como));
+        const bot = el('div', 'cuc-tile-bot');
+        if (pend) {
+          bot.append(mark(el('span', 'cuc-tile-nota', 'Pendiente'), 'materias', 'estado', where));
+        } else {
+          bot.append(
+            mark(el('span', 'cuc-tile-nota', FMT.dec1(+m.nota)), 'materias', 'nota', where),
+            mark(el('span', null, m.periodo), 'materias', 'periodo', where),
+          );
+        }
+        tile.append(bot);
+        tiles.append(tile);
+      });
+      sem.append(tiles);
+      box.append(sem);
+    });
+  });
+
+  dash.draw('promedios', (box) => {
+    const d = dash.data('por_periodo');
+    if (d.status === 'loading') return;
+    box.classList.remove('dash-skeleton');
+    if (d.status !== 'ok' || !Array.isArray(d.data) || !d.data.length) { failMsg(box, d.status === 'error' ? 'No se pudo cargar el promedio por periodo.' : '—'); return; }
+    const rows = d.data;
+    box.replaceChildren();
+
+    const legend = el('div', 'cuc-legend');
+    [['Promedio del periodo', 'var(--cuc-c1)'], ['Promedio acumulado', 'var(--cuc-c2)']].forEach(([label, color]) => {
+      const s = el('span'); const dot = el('i'); dot.style.background = color; s.append(dot, document.createTextNode(label)); legend.append(s);
+    });
+    box.append(legend);
+
+    const W = Math.max(260, box.clientWidth);
+    const H = 260;
+    const m = { t: 18, r: 14, b: 30, l: 32 };
+    const x = d3.scalePoint().domain(rows.map((r) => r.periodo)).range([m.l, W - m.r]).padding(0.4);
+    const lo = Math.min(3.5, Math.floor(d3.min(rows, (r) => Math.min(r.promedio, r.acumulado)) * 2) / 2);
+    const y = d3.scaleLinear().domain([lo, 5]).range([H - m.b, m.t]);
+    const step = x.step();
+
+    const svg = d3.select(box).append('svg')
+      .attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+      .attr('role', 'img')
+      .attr('aria-label', 'Promedio de cada periodo y promedio acumulado, de ' + rows[0].periodo + ' a ' + rows[rows.length - 1].periodo);
+
+    const ticks = d3.range(lo, 5.001, 0.5);
+    svg.append('g').selectAll('line').data(ticks).join('line')
+      .attr('x1', m.l).attr('x2', W - m.r).attr('y1', (t) => y(t)).attr('y2', (t) => y(t))
+      .style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(ticks).join('text')
+      .attr('x', m.l - 6).attr('y', (t) => y(t)).attr('dy', '0.32em').attr('text-anchor', 'end')
+      .text((t) => d3.format('.1f')(t));
+    const every = step < 52 ? 2 : 1;
+    svg.append('g').selectAll('text').data(rows.filter((r, i) => i % every === 0 || i === rows.length - 1)).join('text')
+      .attr('x', (r) => x(r.periodo)).attr('y', H - m.b + 18).attr('text-anchor', 'middle')
+      .text((r) => r.periodo);
+
+    const series = [['promedio', 'var(--cuc-c1)'], ['acumulado', 'var(--cuc-c2)']];
+    series.forEach(([key, color]) => {
+      svg.append('path').datum(rows)
+        .attr('d', d3.line().x((r) => x(r.periodo)).y((r) => y(r[key])))
+        .style('fill', 'none').style('stroke', color).style('stroke-width', 2);
+      svg.append('g').selectAll('circle').data(rows).join('circle')
+        .attr('cx', (r) => x(r.periodo)).attr('cy', (r) => y(r[key])).attr('r', 3.5)
+        .style('fill', color);
+    });
+    if (step >= 40) {
+      svg.append('g').selectAll('text').data(rows).join('text')
+        .attr('x', (r) => x(r.periodo)).attr('y', (r) => y(r.promedio) + (r.promedio >= r.acumulado ? -9 : 16))
+        .attr('text-anchor', 'middle')
+        .text((r) => FMT.dec2(r.promedio));
+    }
+
+    const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b)
+      .style('stroke', 'var(--cds-chart-reference)').style('opacity', 0);
+    const tip = el('div', 'cuc-tip');
+    tip.hidden = true;
+    box.append(tip);
+    const show = (ev) => {
+      const [mx] = d3.pointer(ev, svg.node());
+      const px = mx;
+      let best = rows[0];
+      rows.forEach((r) => { if (Math.abs(x(r.periodo) - px) < Math.abs(x(best.periodo) - px)) best = r; });
+      guide.attr('x1', x(best.periodo)).attr('x2', x(best.periodo)).style('opacity', 1);
+      tip.replaceChildren(
+        el('strong', null, 'Periodo ' + best.periodo),
+        el('div', null, 'Promedio del periodo: ' + FMT.dec2(best.promedio)),
+        el('div', null, 'Acumulado: ' + FMT.dec2(best.acumulado)),
+        el('span', null, FMT.int(best.materias) + ' materias · ' + FMT.int(best.creditos) + ' créditos'),
+      );
+      tip.hidden = false;
+      const rect = svg.node().getBoundingClientRect();
+      const ratio = rect.width / W;
+      const left = x(best.periodo) * ratio;
+      const tw = tip.offsetWidth;
+      const legendH = legend.offsetHeight;
+      tip.style.left = Math.max(0, Math.min(box.clientWidth - tw, left - tw / 2)) + 'px';
+      tip.style.top = (legendH + Math.max(0, y(best.promedio) * ratio - tip.offsetHeight - 14)) + 'px';
+    };
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b)
+      .style('fill', 'transparent')
+      .on('pointermove', show).on('pointerdown', show)
+      .on('pointerleave', () => { tip.hidden = true; guide.style('opacity', 0); });
+  });
+})();
+</script>
+<script>
+dash.run();
+let cucT; let cucW = window.innerWidth;
+window.addEventListener('resize', () => { if (window.innerWidth === cucW) return; cucW = window.innerWidth; clearTimeout(cucT); cucT = setTimeout(() => dash.run(), 150); });
+</script>
+</body>
+</html>
